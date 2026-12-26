@@ -29,11 +29,15 @@ final class Ripples {
   }
 
   void update(float dt, School school) {
+    update(dt, school, school.opt.weather);
+  }
+
+  void update(float dt, School school, int weather) {
     PondOptions o = school.opt;
     elapsed += dt;
     while (elapsed >= .0333f) {
       elapsed -= .0333f;
-      rain += o.weather == 2 ? .27f : o.weather == 3 ? .82f : .003f;
+      rain += weather == 2 ? .27f : weather == 3 ? .82f : .003f;
       if (rain >= 1) {
         rain -= 1;
         hit(random.nextFloat(), random.nextFloat(), 205 + 224 * random.nextFloat());

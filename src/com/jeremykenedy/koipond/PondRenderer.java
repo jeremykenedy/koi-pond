@@ -13,6 +13,8 @@ final class PondRenderer implements GLSurfaceView.Renderer {
   private final Context context;
   private PondOptions options;
   volatile float seconds;
+  volatile LiveWeather liveWeather = LiveWeather.NONE;
+  private int weather;
 
   PondRenderer(Context context, PondOptions options) {
     this.context = context;
@@ -138,11 +140,6 @@ final class PondRenderer implements GLSurfaceView.Renderer {
     glUseProgram(p);
     int unit = 0;
     for (String s : new String[] {"bed", "waves", "rings", "pond"}) glUniform1i(uniform(s), unit++);
-    glUniform3fv(uniform("water"), 1, water[options.water], 0);
-    val("clarity", options.clarity);
-    val("haze", options.weather == 1 ? 1 : options.weather == 4 ? .4f : 0);
-    val("motion", options.motion);
-    val("brightness", options.brightness);
     return p;
   }
 
@@ -233,8 +230,14 @@ final class PondRenderer implements GLSurfaceView.Renderer {
     val("width", school.width);
     val("t", school.time);
     val("daylight", day);
+    glUniform3fv(uniform("water"), 1, water[options.water], 0);
+    val("clarity", options.clarity);
+    val("haze", weather == 1 ? 1 : weather == 4 ? .4f : 0);
+    val("motion", options.motion);
+    val("brightness", options.brightness);
+
     float warmth = 1 - Math.abs(day * 2 - 1);
-    float overcast = options.weather >= 2 ? .78f : 1;
+    float overcast = weather >= 2 ? .78f : 1;
     glUniform3f(
         uniform("light"),
         (.36f + .71f * day + .53f * warmth) * overcast,
@@ -306,13 +309,17 @@ final class PondRenderer implements GLSurfaceView.Renderer {
   public void onDrawFrame(GL10 gl) {
     float now = seconds, dt = Math.min(.08f, now - last) * options.speed;
     last = now;
-    clock.setTimeInMillis(System.currentTimeMillis());
+    long wallTime = System.currentTimeMillis();
+    clock.setTimeInMillis(wallTime);
+    LiveWeather currentWeather = liveWeather;
+    weather = currentWeather.surface(options.weather, wallTime);
     day =
         options.sunlight(
             clock.get(java.util.Calendar.HOUR_OF_DAY) + clock.get(java.util.Calendar.MINUTE) / 60f);
+    day = currentWeather.sunlight(day, wallTime);
     school.step(dt);
     if (options.ripples > 0) {
-      ripple.update(dt, school);
+      ripple.update(dt, school, weather);
       bind(2);
       glTexSubImage2D(
           GL_TEXTURE_2D, 0, 0, 0, Ripples.W, Ripples.H, GL_RGB, GL_UNSIGNED_BYTE, ripple.pixels);

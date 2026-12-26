@@ -66,6 +66,26 @@ public final class SettingsActivity extends Activity {
           });
       content.addView(undo);
     }
+    CheckBox localWeather = new CheckBox(this);
+    localWeather.setText("Use local weather from Fire TV UI");
+    localWeather.setChecked(prefs.getBoolean(LiveWeather.ENABLED, false));
+    localWeather.setOnCheckedChangeListener(
+        new android.widget.CompoundButton.OnCheckedChangeListener() {
+          @Override
+          public void onCheckedChanged(android.widget.CompoundButton button, boolean checked) {
+            SharedPreferences.Editor edit = prefs.edit().putBoolean(LiveWeather.ENABLED, checked);
+            WeatherAccess.clear(edit);
+            edit.apply();
+          }
+        });
+    content.addView(localWeather);
+    TextView weatherInfo = new TextView(this);
+    weatherInfo.setText(
+        "In Fire TV UI choose Hourly Forecast, choose a city, then Koi Pond weather > Use this"
+            + " forecast. Saved Sky and Surface return if readings are older than three hours. Live"
+            + " looks use their own settings while browsing.");
+    weatherInfo.setTextSize(17);
+    content.addView(weatherInfo);
     for (String[] spec : PondOptions.SCHEMA) {
       TextView label = new TextView(this);
       label.setText(spec[1]);

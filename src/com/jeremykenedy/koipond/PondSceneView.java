@@ -13,13 +13,19 @@ public final class PondSceneView extends GLSurfaceView {
   private final PondRenderer renderer;
   private final Handler handler = new Handler(Looper.getMainLooper());
   private boolean running;
-  private long previous;
+  private long previous, weatherCheck;
+  private final SharedPreferences prefs;
+  private boolean browsing;
   private final Runnable tick =
       new Runnable() {
         @Override
         public void run() {
           if (!running) return;
           long now = SystemClock.uptimeMillis();
+          if (!browsing && now >= weatherCheck) {
+            renderer.liveWeather = WeatherAccess.read(prefs);
+            weatherCheck = now + 10000;
+          }
           renderer.seconds += Math.min(.1f, Math.max(0, now - previous) * .001f);
           previous = now;
           requestRender();
@@ -29,7 +35,7 @@ public final class PondSceneView extends GLSurfaceView {
 
   public PondSceneView(Context context) {
     super(context);
-    SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+    prefs = PreferenceManager.getDefaultSharedPreferences(context);
     String[] values = new String[PondOptions.SCHEMA.length];
     for (int i = 0; i < values.length; i++)
       values[i] = prefs.getString(PondOptions.SCHEMA[i][0], PondOptions.SCHEMA[i][2]);
@@ -53,6 +59,8 @@ public final class PondSceneView extends GLSurfaceView {
   }
 
   void showLook(int index) {
+    browsing = true;
+    renderer.liveWeather = LiveWeather.NONE;
     PondOptions next = new PondOptions(PondOptions.look(index), new Random(), false);
     queueEvent(
         new Runnable() {

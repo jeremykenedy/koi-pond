@@ -16,13 +16,27 @@ public final class SettingsProvider extends ContentProvider {
 
   private void check(Uri uri) {
     if (!"com.jeremykenedy.koipond.settings".equals(uri.getAuthority())
-        || !("/schema".equals(uri.getPath()) || "/settings".equals(uri.getPath())))
+        || !("/schema".equals(uri.getPath())
+            || "/settings".equals(uri.getPath())
+            || "/weather".equals(uri.getPath())))
       throw new IllegalArgumentException("Unknown settings URI");
   }
 
   @Override
   public Cursor query(Uri uri, String[] projection, String selection, String[] args, String sort) {
     check(uri);
+    if ("/weather".equals(uri.getPath())) {
+      WeatherAccess.check(getContext(), getCallingPackage());
+      MatrixCursor status = new MatrixCursor(new String[] {"enabled"});
+      status.addRow(
+          new Object[] {
+            PreferenceManager.getDefaultSharedPreferences(getContext())
+                    .getBoolean(LiveWeather.ENABLED, false)
+                ? 1
+                : 0
+          });
+      return status;
+    }
     boolean schema = "/schema".equals(uri.getPath());
     MatrixCursor cursor =
         new MatrixCursor(
@@ -51,6 +65,30 @@ public final class SettingsProvider extends ContentProvider {
   @Override
   public int update(Uri uri, ContentValues values, String where, String[] args) {
     check(uri);
+    if ("/weather".equals(uri.getPath())) {
+      WeatherAccess.check(getContext(), getCallingPackage());
+      if (values == null
+          || values.size() != 3
+          || !(values.get("code") instanceof Integer)
+          || !(values.get("observed_at") instanceof Long)
+          || !(values.get("is_day") instanceof Integer))
+        throw new IllegalArgumentException("Weather code, observed_at and is_day required");
+      int code = values.getAsInteger("code"), day = values.getAsInteger("is_day");
+      long observed = values.getAsLong("observed_at");
+      if (!LiveWeather.valid(code, day, observed, System.currentTimeMillis()))
+        throw new IllegalArgumentException("Current weather observation required");
+      SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
+      if (!prefs.getBoolean(LiveWeather.ENABLED, false)) return 0;
+      if (observed < prefs.getLong("weather_observed_at", 0)) return 0;
+      return prefs
+              .edit()
+              .putInt("weather_code", code)
+              .putLong("weather_observed_at", observed)
+              .putBoolean("weather_daytime", day == 1)
+              .commit()
+          ? 1
+          : 0;
+    }
     if (!"/settings".equals(uri.getPath()) || values == null)
       throw new IllegalArgumentException("Settings update required");
     String key = values.getAsString("key"), value = values.getAsString("value");
@@ -77,6 +115,13 @@ public final class SettingsProvider extends ContentProvider {
 
   @Override
   public int delete(Uri uri, String where, String[] args) {
-    throw new UnsupportedOperationException("Delete unsupported");
+    check(uri);
+    if (!"/weather".equals(uri.getPath()))
+      throw new UnsupportedOperationException("Delete unsupported");
+    WeatherAccess.check(getContext(), getCallingPackage());
+    SharedPreferences.Editor edit =
+        PreferenceManager.getDefaultSharedPreferences(getContext()).edit();
+    WeatherAccess.clear(edit);
+    return edit.commit() ? 1 : 0;
   }
 }
