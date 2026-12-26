@@ -1,0 +1,27 @@
+# Host integration contract
+
+| Field | Value |
+| --- | --- |
+| Saver ID | `koi-pond` |
+| Repository | `jeremykenedy/koi-pond` |
+| Package | `com.jeremykenedy.koipond` |
+| Dream | `com.jeremykenedy.koipond/.PondDreamService` |
+| Settings | `com.jeremykenedy.koipond/.SettingsActivity` |
+| APK | `koi-pond.apk` |
+| Checksum | `koi-pond.apk.sha256` |
+| Preview | `res/drawable-nodpi/screensaver_preview.jpg` |
+| Schema | `content://com.jeremykenedy.koipond.settings/schema` |
+| Values | `content://com.jeremykenedy.koipond.settings/settings` |
+
+Use [the 1.0.0 release](https://github.com/jeremykenedy/koi-pond/releases/tag/v1.0.0) and verify the APK against its checksum. The signing certificate SHA256 is `1a3aac180408d7f373e19d9c0a4852e1b4534cea389c5180c2c1bb69527efa99`.
+
+Query the provider for accepted values, then write one key at a time. Settings apply when the next preview or dream begins.
+
+```sh
+adb -s YOUR_TV_IP:5555 shell content query --uri content://com.jeremykenedy.koipond.settings/schema
+adb -s YOUR_TV_IP:5555 shell content update --uri content://com.jeremykenedy.koipond.settings/settings --bind key:s:sky --bind value:s:sun
+```
+
+The provider exposes only visual preferences. Fire TV UI discovers the installed DreamService independently of its download catalog. For a new catalog pin, check the exact release size and digest, regenerate the preview from the reviewed scene, and verify selection, preview and Back on TV. The Toolkit registry uses the same ID, component and APK name.
+
+The preview activity is `com.jeremykenedy.koipond/.PreviewActivity`. API 23 is the minimum. The Apache-2.0 release APK has 1193311 bytes. Its SHA-256 digest is `f102ec715ebd0bde649b34c2ee6a59764441fe659aaeaa6b175a30f92bb5c85c`.
