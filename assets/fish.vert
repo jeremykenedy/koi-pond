@@ -59,5 +59,5 @@ void main(){
  world=pos;
  normal=vec3(-direction*n.x+across*n.y,n.z);
  skin=vec4(s,u,kind,path.x);
- gl_Position=vec4(pos*2./vec2(width,1.)-1.,.78*depth-z*.8+.004*kind-.01*step(3.5,kind)-.04*step(4.5,kind),1.);
+ gl_Position=vec4(pos*2./vec2(width,1.)-1.,.78*depth+pose.w*(-z*.8+.004*kind-.01*step(3.5,kind)-.04*step(4.5,kind)),1.);
 }

@@ -28,8 +28,8 @@ public final class SettingsActivity extends Activity {
     content.addView(title);
     TextView description = new TextView(this);
     description.setText(
-        "Watch koi swim under the lilies in changing light. Changes apply when the scene next"
-            + " starts.");
+        "In Preview, move the feeding spot with the D-pad. Press Select to call the koi. Settings"
+            + " apply when the scene starts.");
     description.setTextSize(17);
     content.addView(description);
     Button preview = new Button(this);

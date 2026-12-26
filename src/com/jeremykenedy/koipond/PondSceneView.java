@@ -71,6 +71,16 @@ public final class PondSceneView extends GLSurfaceView {
         });
   }
 
+  void point(float x, float y) {
+    queueEvent(
+        new Runnable() {
+          @Override
+          public void run() {
+            renderer.point(x, y);
+          }
+        });
+  }
+
   void gather(float x, float y) {
     queueEvent(
         new Runnable() {

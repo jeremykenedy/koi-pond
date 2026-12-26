@@ -264,6 +264,10 @@ final class PondRenderer implements GLSurfaceView.Renderer {
     }
   }
 
+  void point(float fx, float fy) {
+    if (school != null && options.ripples > 0) ripple.hit(fx, fy, 120);
+  }
+
   void gather(float fx, float fy) {
     if (school == null) return;
     school.feed(fx * school.width, fy);

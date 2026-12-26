@@ -1,6 +1,6 @@
 # Koi Pond on TV
 
-Koi steer around each other and surface to feed. Rain and swimming fish disturb the water above the stones. Each fish has its own markings, fin movement and pace. Open Preview and press Select to call the fish to the center.
+Koi steer around each other and surface to feed. Rain and swimming fish disturb the water above the stones. Each fish has its own markings, fin movement and pace. In Preview you can choose where to feed them.
 
 Use the D-pad to select a setting and press Select to open its choices. Preview starts a new session. Press Back to return to your settings. Each option also accepts Random. Randomize all picks fresh values at the start of each session without replacing your saved choices.
 
@@ -28,6 +28,14 @@ Use the D-pad to select a setting and press Select to open its choices. Preview 
 | Blossom petals | off, light, heavy | light |
 
 Local time uses the TV clock. It does not request your location or a forecast. Select a sky or weather effect for a fixed look. Giant koi changes the first fish and counts toward the total. Select Off for a school entirely in the chosen variety. The flower and plant density controls need Water lilies turned on. Ripples apply to rain, feeding and surfacing. Water motion sets the background current. Settings apply at the next preview or idle session.
+
+## Feed the koi
+
+Choose **Preview animation**. Press Select to call the koi to the center, or press the D-pad to move the feeding spot first. A small ripple marks each move when Ripples is on. Press Select to feed at that spot. Press Back to return to settings.
+
+The feeding spot stays inside the pond. Each new preview starts at the center. The idle screensaver keeps its own feeding schedule. In **Browse six live looks**, Left and Right still change scenes.
+
+![Koi approaching a feeding spot on the right of the pond](../art/screenshots/feeding-api34.png)
 
 ## Local weather
 

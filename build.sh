@@ -10,8 +10,8 @@ UNSIGNED=false
 if [[ "${1:-}" == "--unsigned" ]]; then UNSIGNED=true; fi
 KEYSTORE="${KOI_POND_KEYSTORE:-$HOME/.android/koi-pond.jks}"
 KEYPASS="${KOI_POND_KEYPASS:-$HOME/.android/koi-pond.pass}"
-VERSION_NAME="${VERSION_NAME:-1.2.0}"
-VERSION_CODE="${VERSION_CODE:-3}"
+VERSION_NAME="${VERSION_NAME:-1.3.0}"
+VERSION_CODE="${VERSION_CODE:-4}"
 
 for tool in javac keytool openssl zip; do
   command -v "$tool" >/dev/null || { echo "Missing required tool: $tool" >&2; exit 1; }

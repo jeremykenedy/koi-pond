@@ -6,7 +6,7 @@ import java.util.Random;
 
 final class School {
   static final class Fish {
-    float x, y, heading, depth, length, phase, turn, pace, seed, gait;
+    float x, y, heading, depth, length, phase, turn, pace, seed, gait, feedingDepth;
     int type;
   }
 
@@ -15,6 +15,7 @@ final class School {
   final PondOptions opt;
   final float width;
   float time, feeding, foodX, foodY, nextFeed;
+  private final float[] separation = new float[2];
 
   School(PondOptions o, float aspect, Random random) {
     opt = o;
@@ -46,6 +47,15 @@ final class School {
         f.heading = 2.7f + group * 3;
       }
     }
+    // Allocate depth by body size so repeated feeding does not flatten koi into one plane.
+    float totalLength = 0;
+    for (int i = 0; i < o.count; i++) totalLength += fish[i].length;
+    for (int i = 0; i < o.count; i++) {
+      Fish f = fish[i];
+      float below = 0;
+      for (int j = 0; j < o.count; j++) if (fish[j].seed < f.seed) below += fish[j].length;
+      f.feedingDepth = .01f + .98f * (below + f.length * .5f) / totalLength;
+    }
   }
 
   void feed(float x, float y) {
@@ -71,38 +81,84 @@ final class School {
       float margin = tiny ? .12f : .2f;
       float ax = dx * .8f + (max(0, margin - x) - max(0, x - width + margin)) * 10;
       float ay = dy * .8f + (max(0, margin - y) - max(0, y - 1 + margin)) * 10;
-      if (feeding > 0) {
-        ax += (foodX - x) * 2.9f;
-        ay += (foodY - y) * 2.9f;
-        pace *= 1.46f;
+      if (feeding > 0 && !tiny) {
+        float orbit = f.seed + time * (.12f + .04f * (float) sin(f.seed));
+        float radius = min(min(width, 1) * .32f, .1f + f.length * .55f);
+        float targetX = max(margin, min(width - margin, foodX + radius * (float) cos(orbit)));
+        float targetY = max(margin, min(1 - margin, foodY + radius * (float) sin(orbit)));
+        ax += (targetX - x) * 2.4f;
+        ay += (targetY - y) * 2.4f;
+        pace *= 1.18f;
       }
       for (Fish b : fish) {
-        float rx = x - b.x, ry = y - b.y;
-        float dist = (float) sqrt(.00001f + rx * rx + ry * ry);
-        float range = (f.length + b.length) * .31f;
-        float avoid = 3 * max(0, range - dist) / (range * dist);
-        if (tiny && b.type < 6) avoid *= 3;
         if (b == f) continue;
+        bodySeparation(f, b, .85f, separation);
+        float rx = separation[0], ry = separation[1];
+        float vertical = (f.depth - b.depth) * .6f;
+        float dist = (float) sqrt(rx * rx + ry * ry + vertical * vertical);
+        float range = (f.length + b.length) * .22f;
+        float proximity = max(0, 1 - dist / range);
+        float avoid = proximity * 4.5f / max(.001f, dist);
+        if (tiny && b.type < 6) avoid *= 2;
         ax += avoid * rx;
         ay += avoid * ry;
+        if ((b.x - f.x) * dx + (b.y - f.y) * dy > 0) pace *= max(.12f, 1 - proximity * .92f);
         if (tiny && b.type >= 6 && dist < .32f) {
-          ax += .12f * (float) cos(b.heading) - rx * 1.2f;
-          ay += .12f * (float) sin(b.heading) - ry * 1.2f;
+          ax += .12f * (float) cos(b.heading) - (f.x - b.x) * 1.2f;
+          ay += .12f * (float) sin(b.heading) - (f.y - b.y) * 1.2f;
         }
       }
+      pace = max(tiny ? .023f : .014f, pace);
       float steer = (float) atan2(ay * dx - ax * dy, ax * dx + ay * dy);
       steer +=
           .27f * (float) sin(.67 * time + f.seed) + .13f * (float) sin(1.57 * time + 3 * f.seed);
-      float rate = .36f / f.length;
+      float rate = .58f / f.length;
       f.turn += (max(-rate, min(rate, steer * 2.4f)) - f.turn) * min(1, dt * 4);
       f.heading += dt * f.turn;
-      f.pace += (pace - f.pace) * min(1, dt * 2);
+      f.pace += (pace - f.pace) * min(1, dt * (pace < f.pace ? 7 : 2));
       f.x = max(.015f, min(width - .015f, f.x + dx * f.pace * dt));
       f.y = max(.015f, min(.985f, f.y + dy * f.pace * dt));
       f.gait = min(1, (float) abs(f.turn) * .45f + f.pace * 4);
       f.phase += dt * (2.35f + f.pace * 6 / f.length);
-      float target = .36f + .25f * (float) sin(.34 * time + f.seed) - min(1, feeding) * .23f;
+      float depth = .36f + .25f * (float) sin(.34 * time + f.seed);
+      float feedingDepth = f.feedingDepth + .001f * (float) sin(f.seed + time * .18f);
+      float target = tiny ? depth : depth + (feedingDepth - depth) * min(1, feeding);
       f.depth += (max(.025f, target) - f.depth) * dt;
+    }
+  }
+
+  private static void bodySeparation(Fish first, Fish second, float ahead, float[] output) {
+    float fx = (float) cos(first.heading), fy = (float) sin(first.heading);
+    float bx = (float) cos(second.heading), by = (float) sin(second.heading);
+    float ux = fx * first.length, uy = fy * first.length;
+    float vx = bx * second.length, vy = by * second.length;
+    float wx =
+        first.x
+            + fx * (first.pace * ahead - first.length * .65f)
+            - second.x
+            - bx * (second.pace * ahead - second.length * .65f);
+    float wy =
+        first.y
+            + fy * (first.pace * ahead - first.length * .65f)
+            - second.y
+            - by * (second.pace * ahead - second.length * .65f);
+    float a = ux * ux + uy * uy, b = ux * vx + uy * vy, c = vx * vx + vy * vy;
+    float d = ux * wx + uy * wy, e = vx * wx + vy * wy;
+    float determinant = a * c - b * b;
+    float along = determinant > .0000001f ? max(0, min(1, (b * e - c * d) / determinant)) : 0;
+    float other = (b * along + e) / c;
+    if (other < 0) {
+      other = 0;
+      along = max(0, min(1, -d / a));
+    } else if (other > 1) {
+      other = 1;
+      along = max(0, min(1, (b - d) / a));
+    }
+    output[0] = wx + along * ux - other * vx;
+    output[1] = wy + along * uy - other * vy;
+    if (output[0] * output[0] + output[1] * output[1] < .000001f) {
+      output[0] = first.x - second.x;
+      output[1] = first.y - second.y;
     }
   }
 }

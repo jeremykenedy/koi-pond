@@ -33,3 +33,7 @@ For the [six example configurations](CONFIGURATION.md#six-pond-settings-to-try),
 ## Local weather
 
 On a Google TV API 34 emulator, a signed upgrade from 1.1.0 left local weather off. The shell could still read all 21 scene settings but received a SecurityException querying the private weather endpoint. After opt-in, Fire TV UI 1.175.0 shared a Portland drizzle reading. Two Preview captures showed moving koi and rain rings. Stop sharing confirmed the change. The 21 scene settings matched their original values.
+
+## Remote feeding
+
+An initial 1.3.0 preview test showed fish crowding the edge during repeated feeding. The revised simulation checks approaching bodies and slows fish before they collide. Repeating the same D-pad sequence on Google TV API 34 showed different approach paths and depths. Koi can still swim above or below one another. Returning from Preview kept the 21 saved settings intact.
