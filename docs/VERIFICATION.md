@@ -6,7 +6,7 @@ The local signed Android build passed package, version, DreamService and permiss
 
 Water tests verify that wakes follow heading and body size, disappear for stationary or deep fish, remain consistent across display frame timing and settle after a splash. Ring radius ratios in pond coordinates ranged from 0.972 to 1.037 at four aspect ratios from portrait to 21:9. The previous renderer fails the wake direction regression. Ripples Off retains neutral water normals, and its shader calculations match 1.3.0.
 
-Native visual review, upgrade preference preservation and frame timing for this version are pending. The device measurements below belong to earlier versions.
+On Google TV API 34, installed the signed 1.3.0 APK, upgraded to 1.4.0 and compared all 21 settings. They matched after the upgrade and again after feeding and browsing Moonlit silver and Maple rain. Physical TV frame timing remains unmeasured. The device measurements below belong to earlier versions.
 
 ## 1.1.0
 

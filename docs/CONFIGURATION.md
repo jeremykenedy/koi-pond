@@ -31,6 +31,16 @@ Local time uses the TV clock. It does not request your location or a forecast. S
 
 ## Surface wakes
 
+<table>
+<tr>
+<td><img src="../art/screenshots/wakes-sun-api34-1920.png" alt="Gold and red koi at different depths"><br>Daylight</td>
+<td><img src="../art/screenshots/wakes-maple-api34-1920.png" alt="A pale koi turning beneath rain rings"><br>Maple rain</td>
+<td><img src="../art/screenshots/wakes-moon-api34-1920.png" alt="Silver koi swimming in moonlight"><br>Moonlit silver</td>
+</tr>
+</table>
+
+Koi Pond 1.4.0 on Google TV API 34. Browse live looks and press Back to keep your current choices.
+
 Choose **Ripples > Gentle** or **Strong** and open **Preview animation**. A shallow koi makes a crest near its head and a trough behind its tail. Wakes turn with the fish, soften as it swims deeper and settle when it moves away. Larger fish can disturb the surface from greater depths. Feed the koi to bring them closer.
 
 Gentle and Strong use the new water simulation in 1.4.0. **Off** preserves the previous water appearance. Installing an update leaves your saved Ripples choice and every other setting in place. Water motion continues to control the background current separately.

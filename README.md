@@ -19,7 +19,7 @@
 
 [Download Koi Pond 1.4.0](https://github.com/jeremykenedy/koi-pond/releases/tag/v1.4.0) and choose **Preview animation**. Move the feeding spot with the D-pad and press Select to call the fish. If you enjoy it, please star this repository on GitHub.
 
-[![Maple rain in the live look browser on Fire TV](art/screenshots/live-maple-firetv-1.1.png)](docs/CONFIGURATION.md)
+[![Swimming koi in Koi Pond 1.4.0 on Google TV](art/screenshots/wakes-sun-api34-1920.png)](docs/CONFIGURATION.md#surface-wakes)
 
 ## Table of contents
 
