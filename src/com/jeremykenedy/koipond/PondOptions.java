@@ -25,6 +25,153 @@ public final class PondOptions {
     {"leaves", "Plant density", "garden", "sparse", "garden", "lush"},
     {"drift", "Blossom petals", "light", "off", "light", "heavy"}
   };
+  static final String[] LOOKS = {
+    "Moonlit silver",
+    "Maple rain",
+    "Spring garden",
+    "Lagoon schools",
+    "Summer shower",
+    "Gold in deep water"
+  };
+  private static final String[][] CHANGES = {
+    {
+      "sky",
+      "night",
+      "count",
+      "3",
+      "speed",
+      "slow",
+      "variety",
+      "platinum",
+      "giant",
+      "off",
+      "size",
+      "large",
+      "shoal",
+      "off",
+      "water",
+      "indigo",
+      "flowers",
+      "white",
+      "feed",
+      "off",
+      "motion",
+      "still",
+      "leaves",
+      "sparse",
+      "drift",
+      "off"
+    },
+    {
+      "sky",
+      "sunset",
+      "count",
+      "5",
+      "weather",
+      "rain",
+      "variety",
+      "showa",
+      "giant",
+      "platinum",
+      "water",
+      "amber",
+      "ripples",
+      "strong",
+      "flowers",
+      "white",
+      "shoalColor",
+      "gold",
+      "drift",
+      "heavy"
+    },
+    {
+      "sky", "sun", "count", "5", "weather", "mist", "variety", "kohaku", "giant", "off", "clarity",
+      "shallow", "flowers", "mixed", "leaves", "lush", "drift", "heavy"
+    },
+    {
+      "sky",
+      "sun",
+      "count",
+      "14",
+      "speed",
+      "flowing",
+      "brightness",
+      "dim",
+      "lilies",
+      "off",
+      "giant",
+      "off",
+      "size",
+      "small",
+      "shoal",
+      "shoals",
+      "water",
+      "lagoon",
+      "clarity",
+      "deep",
+      "feed",
+      "often",
+      "shoalColor",
+      "charcoal",
+      "drift",
+      "off"
+    },
+    {
+      "sky",
+      "sun",
+      "brightness",
+      "dim",
+      "weather",
+      "shower",
+      "variety",
+      "tancho",
+      "giant",
+      "showa",
+      "water",
+      "indigo",
+      "light",
+      "off",
+      "flowers",
+      "off",
+      "motion",
+      "windy",
+      "leaves",
+      "sparse"
+    },
+    {
+      "sky",
+      "sun",
+      "count",
+      "1",
+      "speed",
+      "slow",
+      "weather",
+      "overcast",
+      "shoal",
+      "off",
+      "clarity",
+      "deep",
+      "light",
+      "off",
+      "flowers",
+      "white",
+      "feed",
+      "off",
+      "motion",
+      "still",
+      "leaves",
+      "sparse"
+    }
+  };
+
+  static String[] look(int index) {
+    String[] values = new String[SCHEMA.length];
+    for (int i = 0; i < values.length; i++) values[i] = SCHEMA[i][2];
+    String[] changes = CHANGES[index];
+    for (int i = 0; i < changes.length; i += 2) values[row(changes[i])] = changes[i + 1];
+    return values;
+  }
+
   public final int sky,
       count,
       weather,

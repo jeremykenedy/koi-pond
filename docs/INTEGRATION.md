@@ -13,9 +13,9 @@
 | Schema | `content://com.jeremykenedy.koipond.settings/schema` |
 | Values | `content://com.jeremykenedy.koipond.settings/settings` |
 
-Use [the 1.0.0 release](https://github.com/jeremykenedy/koi-pond/releases/tag/v1.0.0) and verify the APK against its checksum. The signing certificate SHA256 is `1a3aac180408d7f373e19d9c0a4852e1b4534cea389c5180c2c1bb69527efa99`.
+Use [the 1.1.0 release](https://github.com/jeremykenedy/koi-pond/releases/tag/v1.1.0) and verify the APK against its checksum. The signing certificate SHA256 is `1a3aac180408d7f373e19d9c0a4852e1b4534cea389c5180c2c1bb69527efa99`.
 
-Query the provider for accepted values, then write one key at a time. Settings apply when the next preview or dream begins.
+The live look browser and undo are local to the TV settings screen. The provider still exposes 20 individual settings and Randomize all. Query the provider for accepted values, then write one key at a time. Settings apply when the next preview or dream begins.
 
 ```sh
 adb -s YOUR_TV_IP:5555 shell content query --uri content://com.jeremykenedy.koipond.settings/schema

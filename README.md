@@ -17,9 +17,9 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink.svg" alt="Sponsor on GitHub"></a>
 </p>
 
-[Download Koi Pond 1.0.0](https://github.com/jeremykenedy/koi-pond/releases/tag/v1.0.0) and choose **Preview animation** to try it on your TV. If you enjoy it, please star this repository on GitHub.
+[Download Koi Pond 1.1.0](https://github.com/jeremykenedy/koi-pond/releases/tag/v1.1.0) and choose **Browse six live looks** to try it on your TV. If you enjoy it, please star this repository on GitHub.
 
-[![A living koi pond for your TV on Fire TV](art/screenshots/preview-firetv.png)](docs/CONFIGURATION.md)
+[![Maple rain in the live look browser on Fire TV](art/screenshots/live-maple-firetv-1.1.png)](docs/CONFIGURATION.md)
 
 ## Table of contents
 
@@ -34,6 +34,7 @@
 
 | Feature | What you can do | Guide |
 | --- | --- | --- |
+| Live looks | Browse six animated ponds, save one and undo the change. | [Try a look](docs/CONFIGURATION.md#live-looks) |
 | Koi count | Choose 1, 3, 5, 7, 10 or 14. | [Scene controls](docs/CONFIGURATION.md) |
 | Pond | Change the light, water clarity, rain, mist, ripples, lotus flowers and petals. | [Water and garden](docs/CONFIGURATION.md) |
 | Fish | Choose the fish variety, a giant koi, minnow schools, size and feeding frequency. | [Controls](docs/CONFIGURATION.md) |
@@ -45,7 +46,7 @@ Android 6.0 (API 23) or newer with OpenGL ES 2.0. The installer needs Python 3 a
 
 ## Installation
 
-Download [the APK and checksum](https://github.com/jeremykenedy/koi-pond/releases/tag/v1.0.0). From a checkout of this repository, the guided installer can also download and check the latest release.
+Download [the APK and checksum](https://github.com/jeremykenedy/koi-pond/releases/tag/v1.1.0). From a checkout of this repository, the guided installer can also download and check the latest release.
 
 ```sh
 python3 install.py --serial YOUR_TV_IP:5555
@@ -84,7 +85,7 @@ Fire TV UI discovers an installed protected DreamService and opens its app-owned
 - [Device checks](docs/VERIFICATION.md)
 - [Build and tests](docs/BUILDING.md)
 - [Integration guide](docs/INTEGRATION.md)
-- [Release notes](docs/v1.0.0.md)
+- [Release notes](docs/v1.1.0.md) and [first release](docs/v1.0.0.md)
 
 ## License
 

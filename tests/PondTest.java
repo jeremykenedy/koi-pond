@@ -17,6 +17,15 @@ public final class PondTest {
             && defaults.count == 7
             && defaults.speed == 1
             && defaults.brightness == 1);
+    int[] counts = {3, 5, 5, 14, 7, 1};
+    int[] weather = {0, 2, 1, 0, 3, 4};
+    for (int look = 0; look < PondOptions.LOOKS.length; look++) {
+      String[] profile = PondOptions.look(look);
+      for (int i = 0; i < profile.length; i++)
+        check(PondOptions.supported(PondOptions.SCHEMA[i][0], profile[i]));
+      PondOptions scene = new PondOptions(profile, new Random(1), false);
+      check(scene.count == counts[look] && scene.weather == weather[look]);
+    }
     exercisePond(values.clone());
     check(!PondOptions.supported(null, "random"));
     check(!PondOptions.supported("sky", null));

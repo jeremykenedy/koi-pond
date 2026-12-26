@@ -42,6 +42,30 @@ public final class SettingsActivity extends Activity {
           }
         });
     content.addView(preview);
+    Button gallery = new Button(this);
+    gallery.setText("Browse six live looks");
+    gallery.setOnClickListener(
+        new android.view.View.OnClickListener() {
+          @Override
+          public void onClick(android.view.View view) {
+            startActivityForResult(
+                new Intent(SettingsActivity.this, PreviewActivity.class).putExtra("browse", true),
+                1);
+          }
+        });
+    content.addView(gallery);
+    if (prefs.contains("undo_randomize_all")) {
+      Button undo = new Button(this);
+      undo.setText("Undo last look");
+      undo.setOnClickListener(
+          new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View view) {
+              confirm(-1);
+            }
+          });
+      content.addView(undo);
+    }
     for (String[] spec : PondOptions.SCHEMA) {
       TextView label = new TextView(this);
       label.setText(spec[1]);
@@ -105,6 +129,57 @@ public final class SettingsActivity extends Activity {
     content.setFocusable(false);
     preview.setFocusableInTouchMode(true);
     preview.requestFocus();
+  }
+
+  @Override
+  protected void onActivityResult(int request, int result, Intent data) {
+    super.onActivityResult(request, result, data);
+    if (request != 1 || result != RESULT_OK || data == null) return;
+    int index = data.getIntExtra("look", -1);
+    if (index >= 0 && index < PondOptions.LOOKS.length) confirm(index);
+  }
+
+  private void confirm(final int index) {
+    boolean undo = index < 0;
+    new android.app.AlertDialog.Builder(this)
+        .setTitle(undo ? "Undo last look?" : "Use " + PondOptions.LOOKS[index] + "?")
+        .setMessage(
+            undo
+                ? "Restore your settings from before the last look, including Randomize all. This"
+                    + " replaces any later changes."
+                : "Replace all scene settings and turn off Randomize all. Undo last look restores"
+                    + " the current settings.")
+        .setNegativeButton("Cancel", null)
+        .setPositiveButton(
+            undo ? "Restore" : "Use look",
+            new android.content.DialogInterface.OnClickListener() {
+              @Override
+              public void onClick(android.content.DialogInterface dialog, int which) {
+                applyLook(index);
+              }
+            })
+        .show();
+  }
+
+  private void applyLook(int index) {
+    SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+    SharedPreferences.Editor edit = prefs.edit();
+    boolean undo = index < 0;
+    String[] values = undo ? null : PondOptions.look(index);
+    for (int i = 0; i < PondOptions.SCHEMA.length; i++) {
+      String[] spec = PondOptions.SCHEMA[i];
+      String key = spec[0], backup = "undo_" + key;
+      if (undo) edit.putString(key, prefs.getString(backup, spec[2])).remove(backup);
+      else edit.putString(backup, prefs.getString(key, spec[2])).putString(key, values[i]);
+    }
+    if (undo)
+      edit.putBoolean("randomize_all", prefs.getBoolean("undo_randomize_all", false))
+          .remove("undo_randomize_all");
+    else
+      edit.putBoolean("undo_randomize_all", prefs.getBoolean("randomize_all", false))
+          .putBoolean("randomize_all", false);
+    edit.apply();
+    recreate();
   }
 
   private void showCredits() {

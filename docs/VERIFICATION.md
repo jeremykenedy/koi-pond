@@ -1,4 +1,13 @@
-# Koi Pond 1.0.0 checks
+# Koi Pond checks
+
+## 1.1.0
+
+- Fire TV API 30. Installed over 1.0.0, opened the live gallery, switched from Moonlit silver to Maple rain, waited for the controls to hide and pressed Back. All 21 values and the system idle settings matched the starting values.
+- Google TV API 34 emulator. Upgraded with a custom sky, ten fish, random water and Randomize all enabled. Browsed all six looks, wrapped in both directions, restored the hidden controls, applied Gold in deep water, restarted the app and used Undo. All 21 values matched. Back from the gallery preserved them too.
+- Host checks covered 163 lines and 96 branches of the measured Java logic and all measured Python installer lines and branches. The offline APK check found no requested permissions.
+- [Current Fire TV screenshots](CONFIGURATION.md#live-looks). The automatic idle timing measurements below belong to the first release.
+
+## 1.0.0 checks
 
 | Device | Result |
 | --- | --- |

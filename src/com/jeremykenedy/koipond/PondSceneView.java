@@ -52,6 +52,17 @@ public final class PondSceneView extends GLSurfaceView {
     getHolder().setFixedSize(Math.round(width * scale), Math.round(height * scale));
   }
 
+  void showLook(int index) {
+    PondOptions next = new PondOptions(PondOptions.look(index), new Random(), false);
+    queueEvent(
+        new Runnable() {
+          @Override
+          public void run() {
+            renderer.changeLook(next);
+          }
+        });
+  }
+
   void gather(float x, float y) {
     queueEvent(
         new Runnable() {

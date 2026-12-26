@@ -11,12 +11,18 @@ import javax.microedition.khronos.opengles.GL10;
 
 final class PondRenderer implements GLSurfaceView.Renderer {
   private final Context context;
-  private final PondOptions options;
+  private PondOptions options;
   volatile float seconds;
 
   PondRenderer(Context context, PondOptions options) {
     this.context = context;
     this.options = options;
+  }
+
+  void changeLook(PondOptions next) {
+    options = next;
+    ripple = new Ripples();
+    if (w > 0 && h > 0) school = new School(options, (float) w / h, rng);
   }
 
   private int shader(int type, String file) {
@@ -37,7 +43,7 @@ final class PondRenderer implements GLSurfaceView.Renderer {
   }
 
   private final java.util.Random rng = new java.util.Random();
-  private final Ripples ripple = new Ripples();
+  private Ripples ripple = new Ripples();
   private final int[] textures = new int[4], frame = new int[1], depth = new int[1];
   private final float[][] water = {
     {.025f, .16f, .165f}, {.013f, .185f, .264f}, {.046f, .085f, .212f}, {.20f, .121f, .051f}

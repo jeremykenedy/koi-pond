@@ -29,9 +29,24 @@ Use the D-pad to select a setting and press Select to open its choices. Preview 
 
 Local time uses the TV clock. It does not request your location or a forecast. Select a sky or weather effect for a fixed look. Giant koi changes the first fish and counts toward the total. Select Off for a school entirely in the chosen variety. The flower and plant density controls need Water lilies turned on. Ripples apply to rain, feeding and surfacing. Water motion sets the background current. Settings apply at the next preview or idle session.
 
+## Live looks
+
+1. In Koi Pond choose **Browse six live looks**. Press Left or Right to change scenes. Both ends wrap around.
+2. Wait six seconds for the controls to hide. Select brings them back. While visible, Select opens a confirmation. Back during browsing or Cancel at confirmation leaves your settings intact.
+3. Choose **Use look** to replace all 20 scene controls and turn off Randomize all. The [six combinations](#six-pond-settings-to-try) start from the defaults. Fine-tune any control after applying.
+4. **Undo last look > Restore** returns to your previous settings, including random choices. It replaces later edits. Applying another look replaces the single saved undo point.
+
+The gallery runs the same OpenGL water, fish and plants as the idle screensaver. Use **Preview animation** to see your own settings and press Select to feed the koi. Idle mode never displays the gallery controls.
+
+<table><tr>
+<td><img src="../art/screenshots/live-browse-firetv-1.1.png" alt="Browse six live looks on Fire TV"><br>Choose Browse</td>
+<td><img src="../art/screenshots/live-moon-firetv-1.1.png" alt="Moonlit silver on Fire TV"><br>Moonlit silver</td>
+<td><img src="../art/screenshots/live-maple-firetv-1.1.png" alt="Maple rain on Fire TV"><br>Maple rain</td>
+</tr></table>
+
 ## Fire TV preview
 
-![A living koi pond for your TV on Fire TV](../art/screenshots/preview-firetv.png)
+![A living koi pond for your TV on Fire TV](../art/screenshots/live-pond-firetv-1.1.png)
 
 ## Sun, sunset, night and mist on Google TV
 
@@ -41,7 +56,7 @@ Local time uses the TV clock. It does not request your location or a forecast. S
 
 ## Six pond settings to try
 
-Choose a look below and set the listed controls in the TV app. Start with the defaults in the table, turn **Randomize all** off and open **Preview** after making changes. These examples are combinations you can dial in by hand. Each picture comes from the Google TV API 34 emulator. The fish will move to different positions each time.
+Choose one in [Live looks](#live-looks) or start from the defaults and set the controls below by hand with Randomize all off. These examples come from the Google TV API 34 emulator. The fish move to different positions each time.
 
 ### Moonlit silver
 
