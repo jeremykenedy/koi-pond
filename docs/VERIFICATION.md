@@ -14,3 +14,9 @@ The [thumbnail source](../art/screenshots/preview-source-firetv.png) is an unedi
 ![Koi Pond after five minutes of idle time on Fire TV](../art/screenshots/idle-fire-tv.png)
 
 Fire OS reported the Koi Pond dream service with `mCurrentDreamIsTest=false`. After Select, the dream was gone and Fire TV UI had focus. This check used a simulated remote key. Physical remote input, reboot persistence and other models remain unverified. Volunteers with other devices can report the model, OS and observed behavior on [GitHub](https://github.com/jeremykenedy/koi-pond/issues).
+
+## Preview frame timing
+
+On the signed release, 11 of 12 SurfaceFlinger samples on the AFTDEC012E averaged 30.12 to 30.24 fps. The other sample averaged 25.25 fps and had a 183 ms gap between frames. Each sample covers about four to five seconds, taken roughly 12 seconds apart. These measurements include a visible hitch and do not establish a sustained frame rate.
+
+For the [six example configurations](CONFIGURATION.md#six-pond-settings-to-try), the API 34 emulator returned the expected value for every setting. Preview opened for each combination. Two captures per configuration showed motion. The original values matched after the test.

@@ -39,6 +39,58 @@ Local time uses the TV clock. It does not request your location or a forecast. S
 <td><img src="../art/screenshots/sun-google-tv.png" alt="Koi Pond in sun"><br>Sun</td><td><img src="../art/screenshots/sunset-google-tv.png" alt="Koi Pond in sunset"><br>Sunset</td></tr><tr><td><img src="../art/screenshots/night-google-tv.png" alt="Koi Pond in night"><br>Night</td><td><img src="../art/screenshots/mist-google-tv.png" alt="Koi Pond in mist"><br>Mist</td>
 </tr></table>
 
+## Six pond settings to try
+
+Choose a look below and set the listed controls in the TV app. Start with the defaults in the table, turn **Randomize all** off and open **Preview** after making changes. These examples are combinations you can dial in by hand. Each picture comes from the Google TV API 34 emulator. The fish will move to different positions each time.
+
+### Moonlit silver
+
+![Koi Pond with moonlit silver settings](../art/screenshots/pond-moon.jpg)
+
+- Fish | Koi **3**, Motion **slow**, Koi variety **platinum**, Giant koi **off**, Fish size **large**, Minnows **off**, Feeding **off**
+- Water and light | Sky **night**, Water color **indigo**, Water motion **still**
+- Plants | Lotus flowers **white**, Plant density **sparse**, Blossom petals **off**
+
+### Maple rain
+
+![Koi Pond with maple rain settings](../art/screenshots/pond-maple.jpg)
+
+- Fish | Koi **5**, Koi variety **showa**, Giant koi **platinum**, Minnow color **gold**
+- Water and light | Sky **sunset**, Surface **rain**, Water color **amber**, Ripples **strong**
+- Plants | Lotus flowers **white**, Blossom petals **heavy**
+
+### Spring garden
+
+![Koi Pond with spring garden settings](../art/screenshots/pond-spring.jpg)
+
+- Fish | Koi **5**, Koi variety **kohaku**, Giant koi **off**
+- Water and light | Sky **sun**, Surface **mist**, Riverbed visibility **shallow**
+- Plants | Lotus flowers **mixed**, Plant density **lush**, Blossom petals **heavy**
+
+### Lagoon schools
+
+![Koi Pond with lagoon schools settings](../art/screenshots/pond-shoal.jpg)
+
+- Fish | Koi **14**, Motion **flowing**, Giant koi **off**, Fish size **small**, Minnows **shoals**, Minnow color **charcoal**, Feeding **often**
+- Water and light | Sky **sun**, Lighting **dim**, Water color **lagoon**, Riverbed visibility **deep**
+- Plants | Water lilies **off**, Blossom petals **off**
+
+### Summer shower
+
+![Koi Pond with summer shower settings](../art/screenshots/pond-storm.jpg)
+
+- Fish | Koi variety **tancho**, Giant koi **showa**
+- Water and light | Sky **sun**, Lighting **dim**, Surface **shower**, Water color **indigo**, Refracted sunlight **off**, Water motion **windy**
+- Plants | Lotus flowers **off**, Plant density **sparse**
+
+### Gold in deep water
+
+![Koi Pond with gold in deep water settings](../art/screenshots/pond-solo.jpg)
+
+- Fish | Koi **1**, Motion **slow**, Minnows **off**, Feeding **off**
+- Water and light | Sky **sun**, Surface **overcast**, Riverbed visibility **deep**, Refracted sunlight **off**, Water motion **still**
+- Plants | Lotus flowers **white**, Plant density **sparse**
+
 ## Google TV
 
 <table><tr>
