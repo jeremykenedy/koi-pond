@@ -17,11 +17,12 @@ fetch "$TOOLS/jacoco-cli.jar" \
   https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.cli/0.8.15/org.jacoco.cli-0.8.15-nodeps.jar \
   d2b74b20b415163c1f53261e7c5ef4445b788327094208ff821e0c2baf9bc8f1
 mkdir -p "$ROOT/build/tests"
-javac -d "$ROOT/build/tests" "$ROOT/src/com/jeremykenedy/koipond/PondOptions.java" "$ROOT/src/com/jeremykenedy/koipond/School.java" "$ROOT/src/com/jeremykenedy/koipond/Ripples.java" "$ROOT/src/com/jeremykenedy/koipond/LiveWeather.java" "$ROOT/src/com/jeremykenedy/koipond/FeedingTarget.java" "$ROOT/tests/FeedingTest.java" "$ROOT/tests/PondTest.java" "$ROOT/tests/WeatherTest.java"
+javac -d "$ROOT/build/tests" "$ROOT/src/com/jeremykenedy/koipond/PondOptions.java" "$ROOT/src/com/jeremykenedy/koipond/School.java" "$ROOT/src/com/jeremykenedy/koipond/Ripples.java" "$ROOT/src/com/jeremykenedy/koipond/LiveWeather.java" "$ROOT/src/com/jeremykenedy/koipond/FeedingTarget.java" "$ROOT/tests/FeedingTest.java" "$ROOT/tests/PondTest.java" "$ROOT/tests/WeatherTest.java" "$ROOT/tests/RipplesTest.java"
 java "-javaagent:$TOOLS/jacoco-agent.jar=destfile=$ROOT/build/koipond.exec" \
   -cp "$ROOT/build/tests" com.jeremykenedy.koipond.PondTest
 java "-javaagent:$TOOLS/jacoco-agent.jar=destfile=$ROOT/build/koipond.exec,append=true" -cp "$ROOT/build/tests" com.jeremykenedy.koipond.WeatherTest
 java "-javaagent:$TOOLS/jacoco-agent.jar=destfile=$ROOT/build/koipond.exec,append=true" -cp "$ROOT/build/tests" com.jeremykenedy.koipond.FeedingTest
+java "-javaagent:$TOOLS/jacoco-agent.jar=destfile=$ROOT/build/koipond.exec,append=true" -cp "$ROOT/build/tests" com.jeremykenedy.koipond.RipplesTest
 # Only Android-free settings, swimming and water simulation logic belongs to this host gate.
 # Native rendering, provider persistence and lifecycle require separate instrumentation.
 java -jar "$TOOLS/jacoco-cli.jar" report "$ROOT/build/koipond.exec" \
