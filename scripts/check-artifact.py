@@ -17,7 +17,7 @@ def dump(*arguments):
 
 badging = dump("badging")
 if not re.search(
-    r"package: name='com\.jeremykenedy\.koipond' versionCode='2' versionName='1\.1\.0'",
+    r"package: name='com\.jeremykenedy\.koipond' versionCode='3' versionName='1\.2\.0'",
     badging,
 ):
     raise SystemExit("Unexpected package or version")

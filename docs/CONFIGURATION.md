@@ -29,6 +29,20 @@ Use the D-pad to select a setting and press Select to open its choices. Preview 
 
 Local time uses the TV clock. It does not request your location or a forecast. Select a sky or weather effect for a fixed look. Giant koi changes the first fish and counts toward the total. Select Off for a school entirely in the chosen variety. The flower and plant density controls need Water lilies turned on. Ripples apply to rain, feeding and surfacing. Water motion sets the background current. Settings apply at the next preview or idle session.
 
+## Local weather
+
+1. Open Koi Pond 1.2.0 or later on the TV. Turn on **Use local weather from Fire TV UI**.
+2. In Fire TV UI 1.175.0 or later, open an **Hourly Forecast** widget and choose a city. Select **Koi Pond weather > Use this forecast**.
+3. Start **Preview animation** or let the screensaver start. Drizzle creates light rings, storms create heavier showers, fog adds mist and a cloudy sky softens the surface. Day and night follow the selected forecast. Snow uses the overcast scene.
+
+| Enable weather on the TV | Preview during drizzle |
+| --- | --- |
+| ![Koi Pond weather setting enabled on Google TV](../art/screenshots/weather-settings-api34.png) | ![Raindrops disturbing the surface among the koi](../art/screenshots/weather-drizzle-api34.png) |
+
+The feature starts off. Only one forecast supplies conditions. Koi Pond receives the weather code, daylight flag and reading time on this TV. The launcher handles the forecast request. Koi Pond has no network permission.
+
+Choose **Koi Pond weather > Stop sharing** in the launcher, or turn the option off in Koi Pond. Start a new preview to see your saved Sky and Surface again. The same fallback applies when readings are missing or more than three hours old. The six live looks always use their own settings.
+
 ## Live looks
 
 1. In Koi Pond choose **Browse six live looks**. Press Left or Right to change scenes. Both ends wrap around.

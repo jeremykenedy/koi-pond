@@ -29,3 +29,7 @@ Fire OS reported the Koi Pond dream service with `mCurrentDreamIsTest=false`. Af
 On the signed release, 11 of 12 SurfaceFlinger samples on the AFTDEC012E averaged 30.12 to 30.24 fps. The other sample averaged 25.25 fps and had a 183 ms gap between frames. Each sample covers about four to five seconds, taken roughly 12 seconds apart. These measurements include a visible hitch and do not establish a sustained frame rate.
 
 For the [six example configurations](CONFIGURATION.md#six-pond-settings-to-try), the API 34 emulator returned the expected value for every setting. Preview opened for each combination. Two captures per configuration showed motion. The original values matched after the test.
+
+## Local weather
+
+On a Google TV API 34 emulator, a signed upgrade from 1.1.0 left local weather off. The shell could still read all 21 scene settings but received a SecurityException querying the private weather endpoint. After opt-in, Fire TV UI 1.175.0 shared a Portland drizzle reading. Two Preview captures showed moving koi and rain rings. Stop sharing confirmed the change. The 21 scene settings matched their original values.
