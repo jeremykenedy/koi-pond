@@ -1,5 +1,13 @@
 # Koi Pond checks
 
+## 1.4.0 local checks
+
+The local signed Android build passed package, version, DreamService and permission checks. Host tests covered 252 lines and 180 branches of settings, fish and water logic. The installer passed its full line and branch coverage gates. Formatting and local documentation links passed.
+
+Water tests verify that wakes follow heading and body size, disappear for stationary or deep fish, remain consistent across display frame timing and settle after a splash. Ring radius ratios in pond coordinates ranged from 0.972 to 1.037 at four aspect ratios from portrait to 21:9. The previous renderer fails the wake direction regression. Ripples Off retains neutral water normals, and its shader calculations match 1.3.0.
+
+Native visual review, upgrade preference preservation and frame timing for this version are pending. The device measurements below belong to earlier versions.
+
 ## 1.1.0
 
 - Fire TV API 30. Installed over 1.0.0, opened the live gallery, switched from Moonlit silver to Maple rain, waited for the controls to hide and pressed Back. All 21 values and the system idle settings matched the starting values.

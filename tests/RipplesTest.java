@@ -116,6 +116,14 @@ public final class RipplesTest {
     invalid.update(-1, school, 0);
     invalid.update(Float.NaN, school, 0);
     check(energy(invalid) == 0, "Invalid input must not corrupt water normals");
+    String[] offValues = PondOptions.look(0);
+    offValues[PondOptions.row("ripples")] = "off";
+    School disabled =
+        new School(new PondOptions(offValues, new Random(1), false), 16f / 9, new Random(2));
+    Ripples off = new Ripples();
+    off.hit(.5f, .5f, 1024);
+    for (int i = 0; i < 20; i++) off.update(STEP, disabled, 3);
+    check(energy(off) == 0, "Ripples Off must retain neutral normals during feeding and rain");
     School quiet = pond(16f / 9);
     quiet.fish[0].depth = .8f;
     Ripples beforePixel = new Ripples(), afterPixel = new Ripples(), nextPixel = new Ripples();

@@ -234,6 +234,7 @@ final class PondRenderer implements GLSurfaceView.Renderer {
     val("clarity", options.clarity);
     val("haze", weather == 1 ? 1 : weather == 4 ? .4f : 0);
     val("motion", options.motion);
+    val("rippleMode", options.ripples);
     val("brightness", options.brightness);
 
     float warmth = 1 - Math.abs(day * 2 - 1);

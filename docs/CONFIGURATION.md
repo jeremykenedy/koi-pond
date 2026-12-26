@@ -29,6 +29,14 @@ Use the D-pad to select a setting and press Select to open its choices. Preview 
 
 Local time uses the TV clock. It does not request your location or a forecast. Select a sky or weather effect for a fixed look. Giant koi changes the first fish and counts toward the total. Select Off for a school entirely in the chosen variety. The flower and plant density controls need Water lilies turned on. Ripples apply to rain, feeding and surfacing. Water motion sets the background current. Settings apply at the next preview or idle session.
 
+## Surface wakes
+
+Choose **Ripples > Gentle** or **Strong** and open **Preview animation**. A shallow koi makes a crest near its head and a trough behind its tail. Wakes turn with the fish, soften as it swims deeper and settle when it moves away. Larger fish can disturb the surface from greater depths. Feed the koi to bring them closer.
+
+Gentle and Strong use the new water simulation in 1.4.0. **Off** preserves the previous water appearance. Installing an update leaves your saved Ripples choice and every other setting in place. Water motion continues to control the background current separately.
+
+Rain and feeding use smooth impulses in the same water surface. The simulation corrects for the shape of the display so rings keep their proportions.
+
 ## Feed the koi
 
 Choose **Preview animation**. Press Select to call the koi to the center, or press the D-pad to move the feeding spot first. A small ripple marks each move when Ripples is on. Press Select to feed at that spot. Press Back to return to settings.
